@@ -19,7 +19,17 @@ const COLUMN_MAPPINGS = {
     upc: ['CODIGO UPC', 'UPC', 'CODIGO BARRAS', 'CODIGO_BARRAS'],
     as400: ['AS 400', 'AS400'],
     numParte: ['NUMERO DE PARTE', 'NUM PARTE'],
-    tienda: ['UNIDAD DE NEGOCIO DEL INVENTARIO', 'UNIDAD DE NEGOCIO', 'TIENDA', 'UBICACION'],
+    // NetSuite rotula esta columna "Ubicacion del inventario" en unos reportes y
+    // "Unidad de Negocio del inventario" en otros. Van las dos, de mas especifica a
+    // mas generica: el nombre completo primero para que gane el match exacto antes
+    // de que 'UBICACION' pegue por coincidencia.
+    tienda: [
+        'UNIDAD DE NEGOCIO DEL INVENTARIO',
+        'UBICACION DEL INVENTARIO',
+        'UNIDAD DE NEGOCIO',
+        'UBICACION',
+        'TIENDA',
+    ],
 };
 
 // Las 11 columnas del reporte de existencias por unidad de negocio, con el
@@ -35,17 +45,33 @@ const COLUMNAS_REQUERIDAS = {
     tipo: 'TIPO',
     existencia: 'EXISTENCIA',
     precio: 'PRECIO FINAL',
-    tienda: 'Unidad de Negocio del inventario',
+    tienda: 'Unidad de Negocio / Ubicacion del inventario',
 };
+
+// Los encabezados vienen con acento ("Ubicación del inventario") y a veces con
+// espacios de más. Comparar en crudo hacía fallar la detección: la Ó no es igual a
+// la O, así que el alias 'UBICACION' no pegaba y el reporte se rechazaba entero por
+// una columna que sí estaba.
+function normEncabezado(s) {
+    return String(s === undefined || s === null ? '' : s)
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+}
 
 // Resuelve, una sola vez por hoja, qué encabezado real corresponde a cada campo.
 function buildHeaderIndex(headers) {
     const index = {};
+    // Se guarda el encabezado original (raw): esa es la clave real de la fila. La
+    // versión normalizada solo sirve para comparar.
+    const norm = headers.map(h => ({ raw: h, n: normEncabezado(h) }));
     for (const [field, aliases] of Object.entries(COLUMN_MAPPINGS)) {
         for (const alias of aliases) {
-            const found = headers.find(h => h.toUpperCase().trim() === alias)
-                || headers.find(h => h.toUpperCase().includes(alias));
-            if (found) { index[field] = found; break; }
+            const a = normEncabezado(alias);
+            const found = norm.find(h => h.n === a)
+                || norm.find(h => h.n.includes(a));
+            if (found) { index[field] = found.raw; break; }
         }
     }
     return index;
