@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-06T15:58:23.900Z",
-  "origen": "3DIC.xlsx",
-  "origenFecha": "2026-12-03T13:49:02.965Z",
-  "total_productos": 13842,
-  "total_codigos_barras": 17367,
+  "timestamp": "2026-12-06T16:00:10.808Z",
+  "origen": "CR 06 12 2026.xlsx",
+  "origenFecha": "2026-12-06T06:00:00.000Z",
+  "total_productos": 13869,
+  "total_codigos_barras": 17394,
   "total_tiendas": 8,
-  "total_unidades": 1313191,
+  "total_unidades": 1337438,
   "version": "3.0",
   "status": "actualizado"
 }
