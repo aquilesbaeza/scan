@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-18T17:33:46.162Z",
-  "origen": "CR 14 12 2026.xlsx",
-  "origenFecha": "2026-12-14T06:00:00.000Z",
-  "total_productos": 14061,
-  "total_codigos_barras": 17593,
+  "timestamp": "2026-12-18T17:35:01.835Z",
+  "origen": "CR 18 12 2026.xlsx",
+  "origenFecha": "2026-12-18T06:00:00.000Z",
+  "total_productos": 14066,
+  "total_codigos_barras": 17602,
   "total_tiendas": 8,
-  "total_unidades": 1319491,
+  "total_unidades": 1308018,
   "version": "3.0",
   "status": "actualizado"
 }
